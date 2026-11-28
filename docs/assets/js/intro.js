@@ -81,9 +81,11 @@ function coletarCarregamentos(tarefasExtras = []) {
   document.querySelectorAll("img").forEach((imagem) => {
     tarefas.push(aguardarImagem(imagem));
   });
-  document.querySelectorAll("video").forEach((video) => {
-    tarefas.push(aguardarVideo(video));
-  });
+  // Videos are not critical for initial render (used only for hover effects on project cards)
+  // They load asynchronously after the page is interactive
+  // document.querySelectorAll("video").forEach((video) => {
+  //   tarefas.push(aguardarVideo(video));
+  // });
 
   const sprites = new Set(
     [...document.querySelectorAll("use[href]")]
